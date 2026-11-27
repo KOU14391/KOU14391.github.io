@@ -1,105 +1,38 @@
 /* --------------------
-        全体
+    追加デザイン調整
 -------------------- */
 
-:root {
-  /* 彩度を抑えた目に優しいコーラル・テラコッタ系の赤 */
-  --theme-color: #c85a5a;
-  /* しっかり丸みがわかるサイズに変更（6px → 16px） */
-  --border-radius: 16px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  height: 100%;
-}
-
+/* 1 & 5. 背景をほんのり温かくし、全体を中央に寄せて読みやすいフォントにする */
 body {
-  margin: 0;
-  padding: 30px;
-  color: #333;
+  background-color: #fcfaf9;
+  max-width: 860px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
 }
 
-/* ボックス要素・画像・埋め込み（動画やOpen Processing）を同じ角丸に統一 */
-div, section, article, aside, img, iframe {
-  border-radius: var(--border-radius);
+/* 2 & 6. 画像・動画・表にふんわりした影をつけ、画像を触ると少し浮くようにする */
+img, iframe, table {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* 画像や埋め込みが角丸からはみ出さないよう調整 */
-img, iframe {
-  overflow: hidden;
-  max-width: 100%;
+img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* 埋め込み枠の不要な初期枠線を消してスッキリさせる */
-iframe {
-  border: none;
+/* 3. h2見出しの左にアクセントラインを入れる */
+h2 {
+  border-left: solid 6px var(--theme-color);
+  padding-left: 12px;
+  margin-top: 2.5rem;
 }
 
-/* --------------------
-        見出し
--------------------- */
-
-h1, h2, h3 {
-  color: var(--theme-color);
-  border-bottom: dashed 0.1em var(--theme-color);
-}
-
-/* --------------------
-        リンク
--------------------- */
-
-a {
-  color: var(--theme-color);
-  text-decoration: none;
-}
-
-/* --------------------
-        リスト
--------------------- */
-
-ul {
-  list-style: none;
+/* 4. リストの「★」と文字の間に少し隙間をあけて読みやすくする */
+li {
+  margin-bottom: 0.4rem;
 }
 li:before {
-  content: "★";
-  color: var(--theme-color);
-}
-
-/* --------------------
-          表
--------------------- */
-
-table {
-  border-spacing: 0;
-  border-collapse: separate;
-  border: solid 1px #f0f0f0;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  min-width: 70%;
-}
-tr {
-  background-color: #fff;
-}
-tr:nth-child(2n) {
-  background-color: #f9f9f9;
-}
-th {
-  background: var(--theme-color);
-  color: #fff;
-}
-th, td {
-  border-right: solid 1px #f0f0f0;
-  border-bottom: solid 1px #f0f0f0;
-  padding: 0.5rem;
-}
-th:last-child, td:last-child {
-  border-right: none;
-}
-tr:last-child td {
-  border-bottom: none;
+  margin-right: 8px;
 }
