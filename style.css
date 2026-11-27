@@ -3,7 +3,10 @@
 -------------------- */
 
 :root {
-  --theme-color: #00a0a0;
+  /* 彩度を抑えた目に優しいコーラル・テラコッタ系の赤 */
+  --theme-color: #c85a5a;
+  /* 控えめな角丸のサイズ */
+  --border-radius: 6px;
 }
 
 * {
@@ -19,6 +22,11 @@ body {
   margin: 0;
   padding: 30px;
   color: #333;
+}
+
+/* 汎用的なボックス要素への角丸適用 */
+div, section, article, aside {
+  border-radius: var(--border-radius);
 }
 
 /* --------------------
@@ -57,8 +65,12 @@ li:before {
 
 table {
   border-spacing: 0;
-  border-collapse: collapse;
+  /* 角丸を効かせるために collapse から separate に変更 */
+  border-collapse: separate;
   border: solid 1px #f0f0f0;
+  border-radius: var(--border-radius);
+  /* 内部の背景色が角からはみ出ないようにクリップ */
+  overflow: hidden;
   min-width: 70%;
 }
 tr {
@@ -72,6 +84,14 @@ th {
   color: #fff;
 }
 th, td {
-  border: solid 1px #f0f0f0;
+  /* border-collapse: separate でも線が二重にならないよう調整 */
+  border-right: solid 1px #f0f0f0;
+  border-bottom: solid 1px #f0f0f0;
   padding: 0.5rem;
+}
+th:last-child, td:last-child {
+  border-right: none;
+}
+tr:last-child td {
+  border-bottom: none;
 }
