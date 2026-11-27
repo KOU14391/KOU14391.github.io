@@ -5,8 +5,8 @@
 :root {
   /* 彩度を抑えた目に優しいコーラル・テラコッタ系の赤 */
   --theme-color: #c85a5a;
-  /* 控えめな角丸のサイズ */
-  --border-radius: 6px;
+  /* しっかり丸みがわかるサイズに変更（6px → 16px） */
+  --border-radius: 16px;
 }
 
 * {
@@ -24,9 +24,20 @@ body {
   color: #333;
 }
 
-/* 汎用的なボックス要素への角丸適用 */
-div, section, article, aside {
+/* ボックス要素・画像・埋め込み（動画やOpen Processing）を同じ角丸に統一 */
+div, section, article, aside, img, iframe {
   border-radius: var(--border-radius);
+}
+
+/* 画像や埋め込みが角丸からはみ出さないよう調整 */
+img, iframe {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* 埋め込み枠の不要な初期枠線を消してスッキリさせる */
+iframe {
+  border: none;
 }
 
 /* --------------------
@@ -65,11 +76,9 @@ li:before {
 
 table {
   border-spacing: 0;
-  /* 角丸を効かせるために collapse から separate に変更 */
   border-collapse: separate;
   border: solid 1px #f0f0f0;
   border-radius: var(--border-radius);
-  /* 内部の背景色が角からはみ出ないようにクリップ */
   overflow: hidden;
   min-width: 70%;
 }
@@ -84,7 +93,6 @@ th {
   color: #fff;
 }
 th, td {
-  /* border-collapse: separate でも線が二重にならないよう調整 */
   border-right: solid 1px #f0f0f0;
   border-bottom: solid 1px #f0f0f0;
   padding: 0.5rem;
